@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Contáctanos";
+
+    @model RestauranteMVC.Models.Contacto
+}
+
+<div class="page-wrapper">
+    <!-- HEADER (igual que otros) -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>RESTAURANTE</span>
+        </div>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Menú</a>
+            <a asp-controller="Home" asp-action="Sobre">Sobre Nosotros</a>
+            <a asp-controller="Home" asp-action="Contact">Contáctanos</a>
+            <a asp-controller="Reserva" asp-action="Index" class="btn-reserva">Haz Reserva</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="~/images/hero-contacto.jpg" alt="Restaurante contacto" />
+        <div class="hero-overlay">CONTÁCTANOS</div>
+    </section>
+
+    <!-- FORMULARIO ASP.NET CORE -->
+    <section class="contact-section">
+        <form asp-action="Contact" asp-controller="Home" method="post" class="contact-box">
+      
+            <!-- Campo Nombre -->
+            <div class="form-group">
+                <label asp-for="Nombre">Nombre</label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <!-- Campo Email -->
+            <div class="form-group">
+                <label asp-for="Email">Correo</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <!-- Campo Mensaje -->
+            <div class="form-group">
+                <label asp-for="Mensaje">Mensaje</label>
+                <textarea asp-for="Mensaje" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Mensaje" class="text-danger"></span>
+            </div>
+
+            <!-- Botón enviar -->
+            <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-left">Derechos reservados</div>
+        <div class="footer-right">
+            <div class="footer-icon"></div>
+            <div class="footer-icon"></div>
+            <div class="footer-icon"></div>
+        </div>
+    </footer>
+</div>
+
+@section Scripts {
+    @{
+        await Html.PartialAsync("_ValidationScriptsPartial");
+    }
+}

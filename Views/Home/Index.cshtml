@@ -1,0 +1,278 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Restaurante - Principal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+            * {
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;
+              font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            }
+
+            body {
+              background-color: #f5f5f5;
+              color: #111;
+            }
+
+            /* Contenedor principal centrado con fondo blanco */
+            .page-wrapper {
+              max-width: 1200px;
+              margin: 0 auto;
+              background-color: #ffffff;
+              min-height: 100vh;
+              display: flex;
+              flex-direction: column;
+            }
+
+            /* HEADER */
+            header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 20px 40px;
+            }
+
+            .logo {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              font-weight: 600;
+              letter-spacing: 0.06em;
+              font-size: 14px;
+            }
+
+            .logo-icon {
+              width: 28px;
+              height: 28px;
+              border-radius: 50%;
+              background: #000;
+            }
+
+            nav {
+              display: flex;
+              align-items: center;
+              gap: 30px;
+              font-size: 14px;
+            }
+
+            nav a {
+              text-decoration: none;
+              color: #111;
+            }
+
+            .btn-reserva {
+              padding: 10px 20px;
+              background-color: #000;
+              color: #fff;
+              border-radius: 20px;
+              font-size: 13px;
+              text-decoration: none;
+            }
+
+            /* Hero imagen */
+            .hero {
+              width: 100%;
+              overflow: hidden;
+            }
+
+            .hero img {
+              width: 100%;
+              display: block;
+              height: auto;
+            }
+
+            /* Bloque texto central */
+            .intro {
+              display: flex;
+              justify-content: center;
+              padding: 40px 20px 20px;
+            }
+
+            .intro-box {
+              max-width: 900px;
+              background-color: #e6e6e6;
+              border-radius: 30px;
+              padding: 40px 60px;
+              font-size: 14px;
+              line-height: 1.7;
+              text-align: left;
+            }
+
+            /* Sección inferior con 3 columnas */
+            .bottom-section {
+              display: flex;
+              justify-content: space-between;
+              align-items: stretch;
+              padding: 30px 40px 60px;
+              gap: 20px;
+            }
+
+            .card {
+              background-color: #e6e6e6;
+              border-radius: 30px;
+              padding: 30px;
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              gap: 15px;
+              font-size: 13px;
+            }
+
+            .card.center {
+              background-color: transparent;
+              padding: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+
+            .card.center img {
+              width: 100%;
+              border-radius: 30px;
+              display: block;
+            }
+
+            .card-title {
+              font-size: 13px;
+              text-transform: uppercase;
+              letter-spacing: 0.12em;
+            }
+
+            .btn-secondary {
+              align-self: flex-start;
+              padding: 10px 20px;
+              border-radius: 20px;
+              background-color: #000;
+              color: #fff;
+              font-size: 12px;
+              text-decoration: none;
+            }
+
+            .schedule-line {
+              display: flex;
+              justify-content: space-between;
+            }
+
+            /* Footer */
+            footer {
+              border-top: 1px solid #ddd;
+              padding: 15px 40px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              font-size: 11px;
+              background-color: #ffffff;
+            }
+
+            .footer-left {
+              color: #555;
+            }
+
+            .footer-right {
+              display: flex;
+              gap: 10px;
+            }
+
+            .footer-icon {
+              width: 18px;
+              height: 18px;
+              border-radius: 50%;
+              background-color: #ccc;
+            }
+
+             /* Muy básico responsive */
+            /*(max-width: 900px) {
+              header {
+                flex-direction: column;
+                gap: 10px;
+              }
+
+              .intro-box {
+                padding: 25px;
+              }
+
+              .bottom-section {
+                flex-direction: column;
+              }
+            }*/
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- HEADER -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>RESTAURANTE</span>
+            </div>
+            <nav>
+                <a href="#menu">Menú</a>
+                <a href="#sobre">Sobre Nosotros</a>
+                <a asp-action"Info" asp-Controller="Home" href="#contacto">Contáctanos</a>
+                <a asp-action="Index" asp-controller="Reserva" class="bottom-section">Haz Reserva</a>
+            </nav>
+        </header>
+
+        <!-- HERO IMAGE -->
+        <section class="hero">
+            <img src="~/css/premium_photo-1661883237884-263e8de8869b.avif" alt="Restaurante de lujo" />
+        </section>
+
+        <!-- TEXTO CENTRAL -->
+        <section class="intro">
+            <div class="intro-box">
+                Un restaurante de lujo es un espacio exclusivo donde la alta gastronomía se combina con un servicio impecable y una atmósfera elegante.
+                Cada detalle —desde la presentación artística de los platos hasta la cuidada selección de vinos y la ambientación sofisticada—
+                está pensado para ofrecer una experiencia culinaria única, refinada y memorable.
+            </div>
+        </section>
+
+        <!-- SECCIÓN INFERIOR -->
+        <section class="bottom-section">
+            <!-- Card izquierda -->
+            <div class="card">
+                <div class="card-title">DESCUBRE NUESTROS MENÚS</div>
+                <a href="#menu" class="btn-secondary">Ver Menús</a>
+            </div>
+
+            <!-- Imagen central -->
+            
+            <div class="card center">
+                    <img src="~/css/mockup-de-menu-vazio-com-pratos-de-carne-imagem-em-tabela-de-madeira-vista-superior_711966-3751.avif" alt="Platos del restaurante" />
+            </div>
+
+            <!-- Card derecha horarios -->
+            <div class="card">
+                <div class="card-title">HORARIO</div>
+                <div style="margin-top: 10px; margin-bottom: 10px;">Lunes - Viernes</div>
+                <div class="schedule-line">
+                    <span>12:00 - 16:00</span>
+                </div>
+                <div class="schedule-line">
+                    <span>20:00 - 23:00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-left">
+                Derechos reservados
+            </div>
+            <div class="footer-right">
+                <div class="footer-icon"></div>
+                <div class="footer-icon"></div>
+                <div class="footer-icon"></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
